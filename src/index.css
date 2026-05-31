@@ -1,0 +1,88 @@
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { scroll-behavior: auto; }
+
+  @media (min-width: 1024px) {
+    html { scroll-behavior: smooth; }
+  }
+
+  body {
+    @apply bg-void font-sans text-white antialiased;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background: rgba(212, 168, 67, 0.3);
+    color: #fff;
+  }
+}
+
+@layer components {
+
+  /* ── Film grain (desktop) ── */
+  .grain-overlay {
+    @apply pointer-events-none fixed inset-0 z-[200] max-lg:hidden;
+    opacity: 0.15;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.72' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* ── Layout ── */
+  .section-wrap {
+    @apply mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-14;
+  }
+
+  /* ── Primary button — dark text on sand-gold ── */
+  .btn-cta {
+    @apply relative inline-flex items-center justify-center gap-2.5 overflow-hidden px-7 py-3.5 font-sans text-[11px] font-medium uppercase tracking-[0.24em] text-carbon;
+    background: #D4A843;
+    clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px));
+    box-shadow: 0 0 24px rgba(212, 168, 67, 0.18);
+    transition: background 0.25s ease, box-shadow 0.25s ease;
+    will-change: transform;
+    min-height: 44px;
+  }
+
+  .btn-cta::after {
+    content: '';
+    @apply absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/20 to-transparent;
+    transition: transform 0.55s ease;
+  }
+
+  @media (min-width: 1024px) {
+    .btn-cta:hover::after { transform: translateX(100%); }
+    .btn-cta:hover {
+      background: #E2BC5A;
+      box-shadow: 0 0 40px rgba(212, 168, 67, 0.3);
+    }
+  }
+
+  /* ── Ghost button — thin gold border ── */
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2.5 px-7 py-3.5 font-sans text-[11px] font-medium uppercase tracking-[0.24em] text-white/60;
+    border: 1px solid rgba(212, 168, 67, 0.28);
+    clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px));
+    transition: border-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
+    will-change: transform;
+    min-height: 44px;
+  }
+
+  @media (min-width: 1024px) {
+    .btn-ghost:hover {
+      border-color: rgba(212, 168, 67, 0.65);
+      color: #E2BC5A;
+      box-shadow: 0 0 16px rgba(212, 168, 67, 0.07);
+    }
+  }
+
+}
+
+@layer utilities {
+  .text-balance { text-wrap: balance; }
+}
